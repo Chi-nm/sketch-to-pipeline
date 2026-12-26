@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch to pipeline</title>
+<meta name="claude:search" content="An app for new business owners who don't write code. A guided demo shows a café's data being cleaned, joined and turned into an answer. People describe their business or add a CSV or SQLite file, draw boxes and arrows, and it builds and runs the pipeline, points out mistakes in the drawing, repairs failures, finds insights, writes a pitch and exports a Databricks notebook. Black and orange, with glowing lines and a particle animation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#draw"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 9h9v9H9zM22 22h9v9h-9z" fill="#ff5a1f"/><path d="M18 13.5h8.500v8.500" fill="none" stroke="#fff" stroke-width="2.500"/></svg>Sketch to pipeline</a>
+<nav aria-label="Sections"><a href="#draw">Draw</a><a href="#insights">Insights</a><a href="#pitch">Pitch</a><button id="howto">How to use it</button><button id="again" hidden>Watch the demo</button></nav></header>
+<p id="noai" hidden></p>
+<main>
+<div id="v-draw">
+<section id="hero"><div><h1>Draw your business. Watch its data flow.</h1>
+<p class="lead">Every business leaves a trail: orders, payments, customers. Usually it sits in messy lists. Draw how those lists should be cleaned, joined and counted, and this app builds it and runs it for you.</p>
+<div class="row"><button class="go" id="watch">Watch it work</button><button id="begin">Start with my business</button></div><p class="small">The demo takes about 40 seconds and shows you how to use it. No coding needed.</p></div>
+<canvas id="scene" role="img" aria-label="Scattered data points pass through a cleaning step and settle into a chart of cups sold on a rainy day: chai 22, filter coffee 17, cold coffee 4"></canvas></section>
+<section class="pad" id="start"><div class="wide"><h2>Tell it about your business</h2><div class="row" id="picks" role="group" aria-label="Example businesses"></div></div><div><label for="biz">What do you do, and what do you want to know?</label>
+<textarea id="biz" maxlength="1500" placeholder="For example: I run a small tuition centre and want to know which classes make money and who stops coming."></textarea></div>
+<div class="row"><button class="go" id="planNew">Draw it with sample data</button><button id="planMine">Draw it with my data</button></div></section>
+<section class="pad" id="data" aria-label="Data"><div class="row" id="chips"></div><div id="dopen"></div><p id="dmsg" role="status" hidden></p></section>
+<div id="studio"><div>
+<section id="board" aria-label="Drawing">
+<div id="tools" class="row"><button id="tDraw" aria-pressed="true">Draw</button><button id="tMove" aria-pressed="false">Move</button><button id="add">Add box</button><button id="tidy">Tidy up</button><button id="del" disabled>Remove</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="ex">Café example</button></div>
+<svg id="cv" role="group" aria-label="Flow chart canvas"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0.500L9.500 5L0 9.500z" fill="#a39b95"/></marker><marker id="ao" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0.500L9.500 5L0 9.500z" fill="#fff"/></marker><marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0.500L9.500 5L0 9.500z" fill="#ff5a1f"/></marker><marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0.500L9.500 5L0 9.500z" fill="#ffd23f"/></marker></defs><g id="es"></g><g id="ns"></g><path id="ink"/><g id="fx"></g><g id="pen" hidden><path d="M0 0l5-17L30-42l12 12L17-5z" fill="#ff5a1f" stroke="#0b0a0a" stroke-width="2" stroke-linejoin="round"/><path d="M0 0l5-17 12 12z" fill="#fff1f6"/></g></svg>
+<div id="below"><p id="hint" role="status"></p><p id="tip" hidden></p><div class="row" id="tourbar" hidden><button id="hold">Pause</button><button id="skip">Skip to the end</button></div><div class="row" id="issues" role="group" aria-label="Things to look at"></div><div class="row" id="ideas" role="group" aria-label="Suggestions"></div>
+<div class="row" id="acts"><button class="go" id="run">Build and run</button><button id="brk" disabled>Break the data</button><button id="dbx" disabled>Run it on Databricks</button></div></div></section>
+<section id="agents" aria-label="Agents"></section></div>
+<aside><section id="out"></section><section id="edit"></section></aside></div>
+</div>
+<div id="v-insights" hidden>
+<section class="pad"><h2 class="big">What your data says</h2><p id="iabout"></p>
+<div class="row"><button class="go" id="find">Find insights</button></div>
+<form id="askf"><label for="q">Or ask your own question</label><div class="row"><input type="text" id="q" maxlength="300" autocomplete="off" placeholder="Which day sells the most?"><button id="askb">Ask</button></div></form>
+<p id="imsg" role="status"></p><div class="cards" id="cards"></div></section>
+<section class="pad" id="kept" hidden><h2>Saved results</h2><p>Kept in this browser until you remove them.</p><div class="row"><button id="report">Download all as a report</button></div><p id="kmsg" role="status" hidden></p><div class="cards" id="saved"></div></section>
+<section class="pad" id="facts"></section></div>
+<div id="v-pitch" hidden><section class="pad"><h2 class="big">Your one-page pitch</h2><p>Explains your data system in plain words, for a partner, a bank or a client. It uses your drawing and any insights you have found.</p>
+<div class="row"><button class="go" id="mkp">Write the pitch</button><button id="cpp" hidden>Copy the text</button></div><p id="pmsg" role="status"></p><article id="pitchOut"></article></section></div>
+</main>
+<footer class="pad"><h2>How it works</h2><div class="two"><div><h3>Behind the drawing</h3><ul>
+<li>Each box becomes one database query, written by AI from your words.</li><li>Every query runs on a real database. <span id="ename"></span></li><li>Plain code checks each step. If one fails, the AI reads the error and repairs it, at most twice.</li><li>The drawing is checked as you go. Yellow marks a box or arrow that won't work, and says why.</li><li>If an insight mentions a figure that is not in the result, the sentence is dropped.</li></ul></div>
+<div><h3>What to know first</h3><ul><li>Café data and "sample data" are made up. Don't use their figures for real decisions.</li><li>It can't connect to a live database, run on a schedule, send messages or predict.</li><li>It reads CSV and SQLite files, up to 20,000 rows for each table.</li><li>The AI is sent your table names, column names, a few sample rows and the results it explains. Don't add private or company data.</li></ul></div></div></footer>
+<dialog id="dlg" aria-labelledby="dlgh"><h2 id="dlgh">Run it on Databricks</h2><p>This makes a notebook with your data, every step and a check after each one. It runs in your own Databricks account, so no password or access token is needed here.</p>
+<ol><li>Get the notebook with the button below.</li><li>Sign in to Databricks, or <a href="https://www.databricks.com/learn/free-edition">create a free account</a>.</li><li>Open <b>Workspace</b>, then the menu at the top right, then <b>Import</b>, and choose the file you downloaded.</li><li>Open the notebook and press <b>Run all</b>.</li></ol><p class="small" style="margin-bottom:0">The free edition is for learning, not for running a business, and Databricks may train on data you put in it. Use sample data there.</p>
+<div class="row"><button class="go" id="getnb">Get the notebook</button><button id="cpnb">Copy it as text</button><button id="dlgx">Close</button></div><p id="nbmsg" role="status"></p></dialog>
+<div id="tt" hidden></div>
+<dialog id="guide" aria-labelledby="guideh"><h2 id="guideh">How to use it</h2><ol class="steps">
+<li><b>Bring your data.</b> Press Add your own and choose a CSV or SQLite file. No data yet? Describe your business and press Draw it with sample data.</li>
+<li><b>Draw the steps.</b> Drag a box shape on the canvas, or press Add box. Say what the step does in plain words, such as "remove cancelled orders". To use a list, name a box after it.</li>
+<li><b>Connect them.</b> Drag from one box to the next. Two arrows into one box join two lists.</li>
+<li><b>Fix mistakes.</b> Yellow means something needs a look. Click a box or an arrow and press the cross to remove it. Undo brings it back.</li>
+<li><b>Build and run.</b> Your answer appears next to the drawing. Click any box to see its result and its code.</li>
+<li><b>Use the answer.</b> Insights finds patterns and answers questions. Pick a graph, save it, or download it. Pitch writes a one-page summary. Run it on Databricks gives you a notebook.</li></ol>
+<div class="row"><button class="go" id="gdemo">Watch the demo</button><button id="gx">Close</button></div></dialog>
+<script src="vendor/sql-asm.js" async id="sqljs"></script>
+<script src="suggest.js"></script><script src="data.js"></script><script src="demo.js"></script><script src="engine.js"></script><script src="databricks.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body></html>
