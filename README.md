@@ -1,6 +1,6 @@
 # Sketch to pipeline
 
-**[Try the live demo](https://YOUR-USERNAME.github.io/sketch-to-pipeline/)**. It runs the café example in your browser, with AI turned off.
+**[Try the live demo](https://chi-nm.github.io/sketch-to-pipeline/)**. It runs the café example in your browser, with AI turned off.
 
 Data pipelines for people who are new in business and don't write code. Describe the business, or bring your own data. Draw boxes and arrows, and the drawing becomes a pipeline that really runs, explains what it found, and repairs itself when the data changes.
 
@@ -70,7 +70,7 @@ The page also runs without the Python server, so GitHub Pages can host it for fr
 
 1. In the repository, open **Settings**, then **Pages**.
 2. Under **Source**, choose **Deploy from a branch**. Choose **main** and **/ (root)**, then **Save**.
-3. Wait a few minutes, then open `https://YOUR-USERNAME.github.io/sketch-to-pipeline/`.
+3. Wait a few minutes, then open `https://chi-nm.github.io/sketch-to-pipeline/`.
 
 There is no AI key in the public demo. The café example uses SQL, questions, a repair and a pitch saved in `web/demo.js` and `web/app.js`. The database in the browser still runs and checks every query.
 
